@@ -30,6 +30,8 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
         }}
       />
+      <Tabs.Screen name="checkin-test" options={{ title: 'Checkin' }} />
     </Tabs>
+
   );
 }
