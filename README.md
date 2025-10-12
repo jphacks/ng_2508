@@ -37,18 +37,53 @@ SNSのような競争ではなく、共に続ける関係性を形成できま�
 ・注力したこと（こだわり等）
 
 見える化 × 共感 を実現する最小限のUI。
-・リポジトリ構成
 
-NG_2508/
-|-- app/ # 画面構成（expo-router対応）
-| |-- _layout.tsx # 共通レイアウト
-| |-- index.tsx # ホーム（今日のタスク一覧）
-| |-- habit/ # 習慣登録・管理
-| |-- share/ # 仲間との達成共有（タイムライン）
-| -- profile/ # プロフィール |-- components/ # UIコンポーネント |-- hooks/ # カスタムフック（認証・同期など） |-- services/ # API通信（Firestore/通知） |-- utils/ # 共通関数・型 |-- assets/ # 画像・アイコン |-- package.json |-- tsconfig.json --
+・リポジトリ構成
+├── LICENSE
+    ├── README.md          <- The top-level README for developers using this project.
+    ├── data
+    │   ├── external       <- 外部データソースから取得したデータ（抽出前のDEAPを配置）
+    │   └── processed      <- 最終的に使用するデータ（モデルの学習に使用する特徴量やラベルの入力先/出力先に指定）
+    │
+    ├── models             <- 学習の過程で生成された最良モデルの出力先に指定
+    │
+    ├── notebooks          <- Google Drive上で使用するJupyter notebooksを保存．詳細はnotebooks/README.mdを参照．
+    │   └── other          <- その他のnotebookを保存．（M1の頃に試行錯誤してボツになったものなど）
+    │
+    ├── reports            <- Generated analysis as HTML, PDF, LaTeX, etc.
+    │   ├── results        <- 実験結果（モデル性能の評価結果の出力先に指定．）
+    │   └── figures        <- 実験結果を可視化した図（学習曲線の出力先に指定．）
+    │
+    ├── requirements.txt   <- The requirements file for reproducing the analysis environment, e.g.
+    │                         generated with `pip freeze > requirements.txt`
+    │
+    ├── src                <- 研究で使用する全てのソースコードを配置．
+    │   ├── config.py      <- 実験に関する設定値を定義．（DEAPにおける被験者数やチャンネル数など）
+    │   │
+    │   ├── data           <- ダウンロードやデータ定義を行うスクリプトを配置．
+    │   │   └── make_label <- DEAPデータセットからラベルを定義するスクリプト
+    │   │       │── 2class_fixed.py <- 5を閾値として2クラス分類のラベルを定義するスクリプト
+    │   │       └── 2class_median.py <- 評価の中央値を閾値として2クラス分類のラベルを定義するスクリプト
+    │   │
+    │   ├── features       <- 未処理のデータを特徴量に変換するスクリプトを配置．
+    │   │   ├── psd.py     <- パワースペクトル密度を特徴量に変換するスクリプト
+    │   │   └── stat_energy_features.py <- 統計的特徴量とエネルギー特徴量を抽出するスクリプト
+    │   │
+    │   ├── models         <- モデルの学習と予測を行うスクリプトを配置．
+    │   │   ├── keras      <- kerasを用いた実装（主に勾配降下法に基づいた一般的な機械学習モデルを検証するために使用）
+    │   │   ├── pytorch    <- pytorchを用いた実装（主に郡知能に基づいたモデルパラーメタの最適化を検証するために使用）
+    │   │   └── optimize   <- ハイパーパラメータの最適化を行うスクリプト
+    │   │
+    │   └── visualization  <- モデルの学習曲線や予測結果を可視化するスクリプトを配置．
+    │
+    └── tox.ini            <- tox file with settings for running tox; see tox.readthedocs.io
+
 
 ・フレームワーク・ライブラリ・モジュール
+
 React Native (Expo)：クロスプラットフォーム開発。
+
+firebase
 
 ・デバイス
 iOS向け（Expo Go / TestFlight で動作確認）。
