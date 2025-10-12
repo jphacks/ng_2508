@@ -1,5 +1,6 @@
 # Habitech
 
+<img width="373" height="325" alt="スクリーンショット 2025-10-12 14 56 12" src="https://github.com/user-attachments/assets/22c40481-55f7-47e4-a2a6-40389a96bf8a" />
 
 
 ### 製品概要
