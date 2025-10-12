@@ -2,7 +2,7 @@
 
 [![IMAGE ALT TEXT HERE](https://jphacks.com/wp-content/uploads/2025/05/JPHACKS2025_ogp.jpg)](https://www.youtube.com/watch?v=lA9EluZugD8)
 
-製品概要
+・製品概要
 
 konnni は、今日のタスクを「やった／まだ」を仲間と共有し、モチベーションを自然に高めることを目的としたアプリです。個人では続きにくい行動も、仲間の進捗が見えることで「自分もやろう」につながります。
 
@@ -35,26 +35,17 @@ SNSのような競争ではなく、共に続ける関係性を形成できま�
 リマインド機能
 
 ・注力したこと（こだわり等）
+
 見える化 × 共感 を実現する最小限のUI。
+・リポジトリ構成
 
-
-リポジトリ構成
 NG_2508/
-├── app/                  # 画面構成（expo-router対応）
-│   ├── _layout.tsx       # 共通レイアウト
-│   ├── index.tsx         # ホーム（今日のタスク一覧）
-│   ├── habit/            # 習慣登録・管理
-│   ├── share/            # 仲間との達成共有（タイムライン）
-│   └── profile/          # プロフィール
-├── components/           # UIコンポーネント
-├── hooks/                # カスタムフック（認証・同期など）
-├── services/             # API通信（Firestore/通知）
-├── utils/                # 共通関数・型
-├── assets/               # 画像・アイコン
-├── package.json
-├── tsconfig.json
-└── README.md
-
+|-- app/ # 画面構成（expo-router対応）
+| |-- _layout.tsx # 共通レイアウト
+| |-- index.tsx # ホーム（今日のタスク一覧）
+| |-- habit/ # 習慣登録・管理
+| |-- share/ # 仲間との達成共有（タイムライン）
+| -- profile/ # プロフィール |-- components/ # UIコンポーネント |-- hooks/ # カスタムフック（認証・同期など） |-- services/ # API通信（Firestore/通知） |-- utils/ # 共通関数・型 |-- assets/ # 画像・アイコン |-- package.json |-- tsconfig.json --
 
 ・フレームワーク・ライブラリ・モジュール
 React Native (Expo)：クロスプラットフォーム開発。
